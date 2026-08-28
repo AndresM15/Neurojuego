@@ -16,7 +16,7 @@ export default function Sparkles({ active, color = P.yellow }) {
             color,
             animation: `sparkle 0.8s ease-out ${i * 0.05}s forwards`,
           }}>
-            ✦
+            <span style={{ display: "block", width: 8, height: 8, borderRadius: "50%", background: color }} />
           </span>
         );
       })}

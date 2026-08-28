@@ -24,8 +24,7 @@ export default function ModuleSelect({ onSelect, onBack }) {
 
         <div style={{ animation: "bounceIn 0.5s ease-out both" }}>
           <h2 style={{ fontSize: 34, fontWeight: 900, color: P.text, margin: "0 0 4px" }}>
-            Elige un módulo{" "}
-            <span style={{ animation: "wiggle 1.5s ease-in-out infinite", display: "inline-block" }}>🐾</span>
+            Elige un módulo
           </h2>
           <p style={{ fontSize: 15, color: P.textLight, margin: "0 0 28px" }}>
             Selecciona el juego que quieras explorar
@@ -56,10 +55,10 @@ export default function ModuleSelect({ onSelect, onBack }) {
                 width: 64, height: 64, borderRadius: 18,
                 background: `linear-gradient(135deg, ${m.color}, ${m.colorLight})`,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 30, flexShrink: 0,
+                fontSize: 26, fontWeight: 800, color: "#fff", flexShrink: 0,
                 boxShadow: `0 4px 16px ${m.color}33`,
                 animation: `float ${3 + i * 0.3}s ease-in-out infinite`,
-              }}>{m.emoji}</div>
+              }}>{m.letter}</div>
               <div style={{ flex: 1 }}>
                 <p style={{ fontSize: 11, fontWeight: 800, color: m.color, textTransform: "uppercase", letterSpacing: 1.5, margin: "0 0 2px" }}>
                   Módulo {m.id}
@@ -67,7 +66,7 @@ export default function ModuleSelect({ onSelect, onBack }) {
                 <p style={{ fontSize: 18, fontWeight: 800, color: P.text, margin: "0 0 4px" }}>
                   {m.title}: {m.desc}
                 </p>
-                <p style={{ fontSize: 13, color: P.textLight, margin: 0 }}>✨ {m.skill}</p>
+                <p style={{ fontSize: 13, color: P.textLight, margin: 0 }}>{m.skill}</p>
               </div>
               <span style={{ fontSize: 20, color: m.color, fontWeight: 700 }}>▸</span>
             </button>

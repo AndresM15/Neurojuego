@@ -19,7 +19,7 @@ export default function MemoryGame({ onBack }) {
     const selected = ANIMALS.slice(0, pairsCount);
     const deck = [...selected, ...selected]
       .sort(() => Math.random() - 0.5)
-      .map((emoji, i) => ({ id: i, emoji }));
+      .map((label, i) => ({ id: i, label }));
     setCards(deck); setFlipped([]); setMatched([]);
     setMoves(0); setShowConfetti(false); setLastMatch(-1);
   }, [pairsCount]);
@@ -33,7 +33,7 @@ export default function MemoryGame({ onBack }) {
     setFlipped(nf);
     if (nf.length === 2) {
       setMoves(m => m + 1);
-      if (cards[nf[0]].emoji === cards[nf[1]].emoji) {
+      if (cards[nf[0]].label === cards[nf[1]].label) {
         sounds.correct();
         setTimeout(() => {
           const nm = [...matched, nf[0], nf[1]];
@@ -55,13 +55,12 @@ export default function MemoryGame({ onBack }) {
   if (phase === "learn") return (
     <GameWrapper module={1} phase="learn" onBack={onBack}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 56, marginBottom: 8, animation: "bounceIn 0.6s ease-out both" }}>🧠</div>
         <h3 style={{ fontSize: 24, color: P.text, margin: "0 0 12px", animation: "slideUp 0.5s ease-out 0.2s both" }}>Memoria visual</h3>
         <p style={{ fontSize: 16, color: P.text, lineHeight: 1.7, animation: "fadeIn 0.6s ease-out 0.3s both" }}>
           Vamos a ejercitar tu memoria encontrando parejas de animalitos iguales. ¡Recuerda dónde están escondidos!
         </p>
       </div>
-      <Btn onClick={() => { sounds.whoosh(); setPhase("instructions"); }} color={P.green} icon="→" delay={0.2}>Siguiente</Btn>
+      <Btn onClick={() => { sounds.whoosh(); setPhase("instructions"); }} color={P.green} delay={0.2}>Siguiente</Btn>
     </GameWrapper>
   );
 
@@ -74,7 +73,7 @@ export default function MemoryGame({ onBack }) {
           <p style={{ fontSize: 16, color: P.text, margin: 0 }}>{t}</p>
         </div>
       ))}
-      <Btn onClick={() => { sounds.whoosh(); setPhase("example"); }} color={P.green} icon="👀">Ver ejemplo</Btn>
+      <Btn onClick={() => { sounds.whoosh(); setPhase("example"); }} color={P.green}>Ver ejemplo</Btn>
     </GameWrapper>
   );
 
@@ -83,13 +82,15 @@ export default function MemoryGame({ onBack }) {
       <div style={{ textAlign: "center" }}>
         <h3 style={{ fontSize: 20, color: P.text, margin: "0 0 16px" }}>Así funciona:</h3>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", marginBottom: 16, flexWrap: "wrap" }}>
-          {["🐶","❓","🐱","❓"].map((e, i) => (
+          {["Perro","?","Gato","?"].map((e, i) => (
             <div key={i} style={{
               width: 68, height: 68, borderRadius: 16,
-              background: e === "❓" ? `linear-gradient(135deg, ${P.green}, ${P.greenLight})` : "#fff",
+              background: e === "?" ? `linear-gradient(135deg, ${P.green}, ${P.greenLight})` : "#fff",
               border: `3px solid ${P.greenLight}`,
               display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: e === "❓" ? 24 : 32,
+              fontSize: e === "?" ? 24 : 13,
+              fontWeight: 800,
+              color: e === "?" ? "#fff" : P.text,
               animation: `popIn 0.4s ease-out ${i * 0.1}s both`,
               boxShadow: "0 4px 12px rgba(0,0,0,0.06)",
             }}>{e}</div>
@@ -99,7 +100,7 @@ export default function MemoryGame({ onBack }) {
           Hay 2 pares escondidos. Voltea de a dos y busca las parejas iguales.
         </p>
       </div>
-      <Btn onClick={() => { sounds.whoosh(); setPhase("game"); }} color={P.green} icon="🎮">¡Jugar!</Btn>
+      <Btn onClick={() => { sounds.whoosh(); setPhase("game"); }} color={P.green}>¡Jugar!</Btn>
     </GameWrapper>
   );
 
@@ -107,16 +108,15 @@ export default function MemoryGame({ onBack }) {
     <GameWrapper module={1} phase="feedback" onBack={onBack}>
       <Confetti active={showConfetti} />
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 72, marginBottom: 12, animation: "bounceIn 0.6s ease-out both" }}>🎉</div>
         <h3 style={{ fontSize: 28, color: P.green, margin: "0 0 8px", animation: "slideUp 0.5s ease-out 0.2s both" }}>
           {moves <= pairsCount + 2 ? "¡Increíble!" : moves <= pairsCount * 2 ? "¡Muy bien!" : "¡Buen trabajo!"}
         </h3>
         <p style={{ fontSize: 17, color: P.text, lineHeight: 1.6, animation: "fadeIn 0.5s ease-out 0.4s both" }}>
           Encontraste todos los pares en <strong>{moves}</strong> movimientos
-          {moves <= pairsCount + 2 ? " 🌟 ¡Tu memoria es asombrosa!" : " 👏"}
+          {moves <= pairsCount + 2 ? ". ¡Tu memoria es asombrosa!" : "."}
         </p>
-        {level < 3 && <Btn onClick={() => { setLevel(l => l + 1); setPhase("game"); }} color={P.primary} icon="⬆️" delay={0.2}>Siguiente nivel</Btn>}
-        <Btn onClick={() => { setLevel(1); setPhase("game"); }} color={P.textLight} icon="🔄" delay={0.3} style={{ boxShadow: "none" }}>Repetir</Btn>
+        {level < 3 && <Btn onClick={() => { setLevel(l => l + 1); setPhase("game"); }} color={P.primary} delay={0.2}>Siguiente nivel</Btn>}
+        <Btn onClick={() => { setLevel(1); setPhase("game"); }} color={P.textLight} delay={0.3} style={{ boxShadow: "none" }}>Repetir</Btn>
       </div>
     </GameWrapper>
   );
@@ -136,13 +136,13 @@ export default function MemoryGame({ onBack }) {
               width: "100%", aspectRatio: "1", borderRadius: 18,
               border: `3px solid ${matched.includes(i) ? P.green : P.greenLight}`,
               background: isVis ? "#fff" : `linear-gradient(135deg, ${P.green}, ${P.greenLight})`,
-              fontSize: isVis ? 36 : 26, cursor: "pointer",
+              fontSize: isVis ? 13 : 22, fontWeight: 800, color: isVis ? P.text : "#fff", cursor: "pointer",
               display: "flex", alignItems: "center", justifyContent: "center",
               boxShadow: matched.includes(i) ? `0 0 20px ${P.green}44` : "0 4px 12px rgba(0,0,0,0.06)",
               animation: justMatched ? "popIn 0.4s ease-out" : flipped.includes(i) ? "cardFlip 0.3s ease-out" : `popIn 0.3s ease-out ${i * 0.03}s both`,
               position: "relative",
             }}>
-              {isVis ? c.emoji : "❓"}
+              {isVis ? c.label : "?"}
               {justMatched && <Sparkles active color={P.green} />}
             </button>
           );

@@ -1,13 +1,9 @@
 import P from './palette';
 
-// ═══════════════════════════════════════════
-// Configuración de los 5 módulos de NeuroJuega
-// ═══════════════════════════════════════════
-
 const MODULES = [
   {
     id: 1,
-    emoji: "🧠",
+    letter: "M",
     title: "Memoria",
     desc: "Empareja los animalitos",
     color: P.green,
@@ -16,7 +12,7 @@ const MODULES = [
   },
   {
     id: 2,
-    emoji: "🎨",
+    letter: "C",
     title: "Colores",
     desc: "¿De qué color es?",
     color: P.pink,
@@ -25,7 +21,7 @@ const MODULES = [
   },
   {
     id: 3,
-    emoji: "🧩",
+    letter: "R",
     title: "Razonamiento",
     desc: "¿Qué sigue?",
     color: P.orange,
@@ -34,7 +30,7 @@ const MODULES = [
   },
   {
     id: 4,
-    emoji: "📖",
+    letter: "A",
     title: "Asociación",
     desc: "Une las pistas",
     color: P.purple,
@@ -43,7 +39,7 @@ const MODULES = [
   },
   {
     id: 5,
-    emoji: "🎒",
+    letter: "P",
     title: "Planificación",
     desc: "Prepara la mochila",
     color: P.yellow,

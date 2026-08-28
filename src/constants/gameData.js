@@ -2,23 +2,24 @@
 // Datos de cada juego
 // ═══════════════════════════════════════════
 
-// Emojis de animalitos para el juego de memoria
 export const ANIMALS = [
-  "🐶","🐱","🐰","🦊","🐸","🐻","🐼","🦁",
-  "🐮","🐷","🐵","🦄","🐧","🐢","🦋","🐝",
+  "Perro","Gato","Conejo","Zorro","Rana","Oso","Panda","León",
+  "Vaca","Cerdito","Mono","Unicornio","Pingüino","Tortuga","Mariposa","Abeja",
 ];
 
-// Emojis decorativos del fondo
-export const BG_EMOJIS = ["🐾","⭐","🌸","🍃","💫","🌈","✨","🎀","🌻","🦴"];
+export const BG_COLORS = [
+  "#6C63FF","#FF6B9D","#FF8C42","#4ECDC4","#FFD93D",
+  "#A66CFF","#A5A0FF","#FFC2D1","#A8E6CF","#FFD4A8",
+];
 
 // ── Módulo 2: Colores ──
 export const COLOR_ANIMALS = [
-  { animal: "🐸", name: "Rana",     color: "Verde",    options: ["Verde","Rojo","Azul","Amarillo"] },
-  { animal: "🐷", name: "Cerdito",  color: "Rosa",     options: ["Azul","Rosa","Verde","Naranja"] },
-  { animal: "🐤", name: "Pollito",  color: "Amarillo", options: ["Morado","Rojo","Amarillo","Verde"] },
-  { animal: "🦊", name: "Zorro",    color: "Naranja",  options: ["Naranja","Azul","Rosa","Verde"] },
-  { animal: "🐻", name: "Oso",      color: "Café",     options: ["Gris","Verde","Café","Azul"] },
-  { animal: "🐧", name: "Pingüino", color: "Negro",    options: ["Rosa","Negro","Amarillo","Rojo"] },
+  { name: "Rana",     color: "Verde",    options: ["Verde","Rojo","Azul","Amarillo"] },
+  { name: "Cerdito",  color: "Rosa",     options: ["Azul","Rosa","Verde","Naranja"] },
+  { name: "Pollito",  color: "Amarillo", options: ["Morado","Rojo","Amarillo","Verde"] },
+  { name: "Zorro",    color: "Naranja",  options: ["Naranja","Azul","Rosa","Verde"] },
+  { name: "Oso",      color: "Café",     options: ["Gris","Verde","Café","Azul"] },
+  { name: "Pingüino", color: "Negro",    options: ["Rosa","Negro","Amarillo","Rojo"] },
 ];
 
 export const COLOR_HEX = {
@@ -29,46 +30,46 @@ export const COLOR_HEX = {
 
 // ── Módulo 3: Patrones ──
 export const PATTERNS = [
-  { seq: ["🐶","🐱","🐶","🐱","🐶"], answer: "🐱", options: ["🐱","🐸","🐶","🦊"] },
-  { seq: ["🐸","🐸","🦊","🐸","🐸"], answer: "🦊", options: ["🐶","🐸","🦊","🐱"] },
-  { seq: ["🐰","🐻","🐼","🐰","🐻"], answer: "🐼", options: ["🐰","🐼","🐻","🦁"] },
-  { seq: ["🦁","🐧","🐧","🦁","🐧"], answer: "🐧", options: ["🦁","🐮","🐧","🐶"] },
-  { seq: ["🐮","🐷","🐵","🐮","🐷"], answer: "🐵", options: ["🐷","🐵","🐮","🐰"] },
+  { seq: ["Perro","Gato","Perro","Gato","Perro"], answer: "Gato", options: ["Gato","Rana","Perro","Zorro"] },
+  { seq: ["Rana","Rana","Zorro","Rana","Rana"], answer: "Zorro", options: ["Perro","Rana","Zorro","Gato"] },
+  { seq: ["Conejo","Oso","Panda","Conejo","Oso"], answer: "Panda", options: ["Conejo","Panda","Oso","León"] },
+  { seq: ["León","Pingüino","Pingüino","León","Pingüino"], answer: "Pingüino", options: ["León","Vaca","Pingüino","Perro"] },
+  { seq: ["Vaca","Cerdito","Mono","Vaca","Cerdito"], answer: "Mono", options: ["Cerdito","Mono","Vaca","Conejo"] },
 ];
 
 // ── Módulo 4: Asociación ──
 export const ASSOCIATIONS = [
-  { animal: "🐶", name: "Perro",    q: "¿Dónde vive?", answer: "Casa",      options: ["Casa","Río","Selva","Nido"] },
-  { animal: "🐸", name: "Rana",     q: "¿Dónde vive?", answer: "Laguna",    options: ["Desierto","Laguna","Nido","Cueva"] },
-  { animal: "🐱", name: "Gato",     q: "¿Qué come?",   answer: "Pescado",   options: ["Hojas","Semillas","Pescado","Pasto"] },
-  { animal: "🐰", name: "Conejo",   q: "¿Qué come?",   answer: "Zanahoria", options: ["Carne","Zanahoria","Pescado","Insectos"] },
-  { animal: "🐧", name: "Pingüino", q: "¿Dónde vive?", answer: "Hielo",     options: ["Selva","Desierto","Hielo","Bosque"] },
+  { name: "Perro",    q: "¿Dónde vive?", answer: "Casa",      options: ["Casa","Río","Selva","Nido"] },
+  { name: "Rana",     q: "¿Dónde vive?", answer: "Laguna",    options: ["Desierto","Laguna","Nido","Cueva"] },
+  { name: "Gato",     q: "¿Qué come?",   answer: "Pescado",   options: ["Hojas","Semillas","Pescado","Pasto"] },
+  { name: "Conejo",   q: "¿Qué come?",   answer: "Zanahoria", options: ["Carne","Zanahoria","Pescado","Insectos"] },
+  { name: "Pingüino", q: "¿Dónde vive?", answer: "Hielo",     options: ["Selva","Desierto","Hielo","Bosque"] },
 ];
 
 // ── Módulo 5: Prepara la mochila ──
 export const SCENARIOS = [
   {
-    title: "¡Vamos al colegio!", emoji: "🏫", animal: "🐰", animalName: "Conejito",
-    correct: ["📚","✏️","🎒","📐"], wrong: ["🏖️","🎸","🧸","🏄"],
-    allItems: ["📚","🏖️","✏️","🎸","🎒","🧸","📐","🏄"],
-    labels: { "📚":"Libros","✏️":"Lápiz","🎒":"Mochila","📐":"Regla","🏖️":"Flotador","🎸":"Guitarra","🧸":"Peluche","🏄":"Tabla de surf" },
+    title: "¡Vamos al colegio!", animalName: "Conejito",
+    correct: ["libros","lapiz","mochila","regla"], wrong: ["flotador","guitarra","peluche","surf"],
+    allItems: ["libros","flotador","lapiz","guitarra","mochila","peluche","regla","surf"],
+    labels: { libros:"Libros", lapiz:"Lápiz", mochila:"Mochila", regla:"Regla", flotador:"Flotador", guitarra:"Guitarra", peluche:"Peluche", surf:"Tabla de surf" },
   },
   {
-    title: "¡Vamos a la playa!", emoji: "🏖️", animal: "🐶", animalName: "Perrito",
-    correct: ["🩱","🧴","🕶️","🏊"], wrong: ["📚","🧣","☂️","📐"],
-    allItems: ["🩱","📚","🧴","🧣","🕶️","☂️","🏊","📐"],
-    labels: { "🩱":"Traje de baño","🧴":"Protector solar","🕶️":"Gafas de sol","🏊":"Flotador","📚":"Libros","🧣":"Bufanda","☂️":"Paraguas","📐":"Regla" },
+    title: "¡Vamos a la playa!", animalName: "Perrito",
+    correct: ["traje","protector","gafas","flotador"], wrong: ["libros","bufanda","paraguas","regla"],
+    allItems: ["traje","libros","protector","bufanda","gafas","paraguas","flotador","regla"],
+    labels: { traje:"Traje de baño", protector:"Protector solar", gafas:"Gafas de sol", flotador:"Flotador", libros:"Libros", bufanda:"Bufanda", paraguas:"Paraguas", regla:"Regla" },
   },
   {
-    title: "¡Vamos al parque!", emoji: "🌳", animal: "🐱", animalName: "Gatito",
-    correct: ["⚽","🧃","🧢","🩹"], wrong: ["💻","📖","🔬","🎻"],
-    allItems: ["⚽","💻","🧃","📖","🧢","🔬","🩹","🎻"],
-    labels: { "⚽":"Balón","🧃":"Jugo","🧢":"Gorra","🩹":"Curita","💻":"Computador","📖":"Libro grueso","🔬":"Microscopio","🎻":"Violín" },
+    title: "¡Vamos al parque!", animalName: "Gatito",
+    correct: ["balon","jugo","gorra","curita"], wrong: ["computador","libro","microscopio","violin"],
+    allItems: ["balon","computador","jugo","libro","gorra","microscopio","curita","violin"],
+    labels: { balon:"Balón", jugo:"Jugo", gorra:"Gorra", curita:"Curita", computador:"Computador", libro:"Libro grueso", microscopio:"Microscopio", violin:"Violín" },
   },
   {
-    title: "¡Día de lluvia en casa!", emoji: "🌧️", animal: "🐼", animalName: "Pandita",
-    correct: ["🎨","📖","🧩","🖍️"], wrong: ["⚽","🏄","🩱","🧴"],
-    allItems: ["🎨","⚽","📖","🏄","🧩","🩱","🖍️","🧴"],
-    labels: { "🎨":"Pinturas","📖":"Libro de cuentos","🧩":"Rompecabezas","🖍️":"Crayones","⚽":"Balón","🏄":"Tabla de surf","🩱":"Traje de baño","🧴":"Protector solar" },
+    title: "¡Día de lluvia en casa!", animalName: "Pandita",
+    correct: ["pinturas","cuentos","puzzle","crayones"], wrong: ["balon","surf","traje","protector"],
+    allItems: ["pinturas","balon","cuentos","surf","puzzle","traje","crayones","protector"],
+    labels: { pinturas:"Pinturas", cuentos:"Libro de cuentos", puzzle:"Rompecabezas", crayones:"Crayones", balon:"Balón", surf:"Tabla de surf", traje:"Traje de baño", protector:"Protector solar" },
   },
 ];

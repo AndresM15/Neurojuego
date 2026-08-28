@@ -6,11 +6,11 @@ import ProgressDots from './ProgressDots';
 import sounds from '../../sounds/SoundEngine';
 
 const PHASE_LABELS = {
-  learn: "🎯 ¿Qué vamos a aprender?",
-  instructions: "📝 Instrucciones",
-  example: "👀 Ejemplo guiado",
-  game: "🎮 ¡A jugar!",
-  feedback: "⭐ Retroalimentación",
+  learn: "¿Qué vamos a aprender?",
+  instructions: "Instrucciones",
+  example: "Ejemplo guiado",
+  game: "¡A jugar!",
+  feedback: "Retroalimentación",
 };
 
 const PHASES = ["learn", "instructions", "example", "game", "feedback"];
@@ -48,7 +48,7 @@ export default function GameWrapper({ module, phase, children, onBack }) {
             padding: "8px 18px", borderRadius: 20,
             animation: "wiggle 2s ease-in-out infinite",
           }}>
-            {m.emoji} {m.title}
+            {m.title}
           </span>
         </div>
 

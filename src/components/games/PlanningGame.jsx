@@ -58,13 +58,12 @@ export default function PlanningGame({ onBack }) {
   if (phase === "learn") return (
     <GameWrapper module={5} phase="learn" onBack={onBack}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 56, marginBottom: 8, animation: "bounceIn 0.6s both" }}>🎒</div>
         <h3 style={{ fontSize: 24, color: P.text, margin: "0 0 12px" }}>Planificación y decisiones</h3>
         <p style={{ fontSize: 16, color: P.text, lineHeight: 1.7 }}>
           Vamos a ayudar a los animalitos a preparar su mochila. Según a dónde vayan, debes elegir qué llevar y qué dejar. ¡Piensa bien!
         </p>
       </div>
-      <Btn onClick={() => setPhase("instructions")} color="#C9A700" icon="→">Siguiente</Btn>
+      <Btn onClick={() => setPhase("instructions")} color="#C9A700">Siguiente</Btn>
     </GameWrapper>
   );
 
@@ -77,24 +76,23 @@ export default function PlanningGame({ onBack }) {
           <p style={{ fontSize: 16, color: P.text, margin: 0 }}>{t}</p>
         </div>
       ))}
-      <Btn onClick={() => setPhase("example")} color="#C9A700" icon="👀">Ver ejemplo</Btn>
+      <Btn onClick={() => setPhase("example")} color="#C9A700">Ver ejemplo</Btn>
     </GameWrapper>
   );
 
   if (phase === "example") return (
     <GameWrapper module={5} phase="example" onBack={onBack}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 64, marginBottom: 8, animation: "bounceIn 0.6s both" }}>🐰</div>
-        <p style={{ fontSize: 18, fontWeight: 700, color: P.text, margin: "0 0 8px" }}>El conejito va al colegio 🏫</p>
+        <p style={{ fontSize: 18, fontWeight: 700, color: P.text, margin: "0 0 8px" }}>El conejito va al colegio</p>
         <p style={{ fontSize: 15, color: P.textLight, margin: "0 0 16px" }}>¿Qué necesita?</p>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap", marginBottom: 12 }}>
-          {["📚","✏️","🎒"].map((e, i) => (
-            <span key={i} style={{ padding: "10px 16px", borderRadius: 14, fontSize: 28, background: P.greenLight, border: `3px solid ${P.green}`, animation: `popIn 0.4s ease-out ${i * 0.1}s both` }}>{e}</span>
+          {["Libros","Lápiz","Mochila"].map((e, i) => (
+            <span key={i} style={{ padding: "10px 16px", borderRadius: 14, fontSize: 15, fontWeight: 700, background: P.greenLight, border: `3px solid ${P.green}`, animation: `popIn 0.4s ease-out ${i * 0.1}s both` }}>{e}</span>
           ))}
         </div>
-        <p style={{ fontSize: 15, color: P.green, fontWeight: 700 }}>✓ Libros, lápiz y mochila. ¡No necesita un flotador! 🏖️❌</p>
+        <p style={{ fontSize: 15, color: P.green, fontWeight: 700 }}>Libros, lápiz y mochila. ¡No necesita un flotador!</p>
       </div>
-      <Btn onClick={reset} color="#C9A700" icon="🎮">¡Jugar!</Btn>
+      <Btn onClick={reset} color="#C9A700">¡Jugar!</Btn>
     </GameWrapper>
   );
 
@@ -102,12 +100,11 @@ export default function PlanningGame({ onBack }) {
     <GameWrapper module={5} phase="feedback" onBack={onBack}>
       <Confetti active={score >= 3} />
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 72, marginBottom: 12, animation: "bounceIn 0.6s both" }}>{score >= 3 ? "🌟" : score >= 2 ? "👏" : "💪"}</div>
         <h3 style={{ fontSize: 28, color: score >= 3 ? P.green : P.orange, margin: "0 0 8px" }}>
           {score >= 3 ? "¡Excelente planificador!" : score >= 2 ? "¡Muy bien!" : "¡Sigue practicando!"}
         </h3>
         <p style={{ fontSize: 17, color: P.text }}>Preparaste <strong>{score} de {SCENARIOS.length}</strong> mochilas perfectamente</p>
-        <Btn onClick={reset} color="#C9A700" icon="🔄">Jugar de nuevo</Btn>
+        <Btn onClick={reset} color="#C9A700">Jugar de nuevo</Btn>
       </div>
     </GameWrapper>
   );
@@ -121,14 +118,10 @@ export default function PlanningGame({ onBack }) {
       </div>
 
       <div style={{ textAlign: "center", marginBottom: 20 }}>
-        <div style={{ display: "inline-flex", alignItems: "center", gap: 12, marginBottom: 8 }}>
-          <span style={{ fontSize: 52, animation: "float 3s ease-in-out infinite", display: "inline-block" }}>{sc.animal}</span>
-          <span style={{ fontSize: 40, animation: "bounceIn 0.5s ease-out both" }}>{sc.emoji}</span>
-        </div>
         <p style={{ fontSize: 22, fontWeight: 800, color: P.text, margin: "4px 0 4px" }}>{sc.title}</p>
         <p style={{ fontSize: 15, color: P.textLight }}>Ayuda al {sc.animalName} a elegir qué llevar</p>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: P.yellowLight, padding: "6px 16px", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#C9A700", marginTop: 8 }}>
-          🎒 Seleccionados: {selected.length}
+          Seleccionados: {selected.length}
         </div>
       </div>
 
@@ -139,8 +132,8 @@ export default function PlanningGame({ onBack }) {
           let bg = "#f8f8f8", border = "#e0e0e0", badge = null;
           if (!checked && isSel) { bg = P.yellowLight; border = P.yellow; }
           if (checked) {
-            if (anim === "correct") { bg = P.greenLight; border = P.green; badge = "✓"; }
-            else if (anim === "wrong") { bg = "#fdd"; border = "#f88"; badge = "✗"; }
+            if (anim === "correct") { bg = P.greenLight; border = P.green; badge = "OK"; }
+            else if (anim === "wrong") { bg = "#fdd"; border = "#f88"; badge = "X"; }
             else if (anim === "missed") { bg = "#fff3e0"; border = P.orange; badge = "!"; }
           }
 
@@ -157,13 +150,12 @@ export default function PlanningGame({ onBack }) {
                 <span style={{
                   position: "absolute", top: -8, right: -8, width: 24, height: 24, borderRadius: "50%",
                   background: anim === "correct" ? P.green : anim === "wrong" ? "#f88" : P.orange,
-                  color: "#fff", fontSize: 14, fontWeight: 800,
+                  color: "#fff", fontSize: 9, fontWeight: 800,
                   display: "flex", alignItems: "center", justifyContent: "center",
                   animation: "popIn 0.3s ease-out both",
                 }}>{badge}</span>
               )}
-              <span style={{ fontSize: 36 }}>{item}</span>
-              <span style={{ fontSize: 12, fontWeight: 700, color: P.text }}>{sc.labels[item]}</span>
+              <span style={{ fontSize: 15, fontWeight: 800, color: P.text }}>{sc.labels[item]}</span>
               {isSel && !checked && (
                 <span style={{
                   position: "absolute", top: -6, right: -6, width: 22, height: 22, borderRadius: "50%",
@@ -171,7 +163,7 @@ export default function PlanningGame({ onBack }) {
                   color: "#fff", fontSize: 14, fontWeight: 800,
                   display: "flex", alignItems: "center", justifyContent: "center",
                   animation: "popIn 0.2s ease-out both", boxShadow: `0 2px 8px ${P.yellow}66`,
-                }}>✓</span>
+                }}>OK</span>
               )}
             </button>
           );
@@ -180,21 +172,21 @@ export default function PlanningGame({ onBack }) {
 
       <div style={{ textAlign: "center", marginTop: 20 }}>
         {!checked && (
-          <Btn onClick={check} color="#C9A700" icon="✓" style={{ opacity: selected.length === 0 ? 0.5 : 1, pointerEvents: selected.length === 0 ? "none" : "auto" }}>
+          <Btn onClick={check} color="#C9A700" style={{ opacity: selected.length === 0 ? 0.5 : 1, pointerEvents: selected.length === 0 ? "none" : "auto" }}>
             Comprobar mochila
           </Btn>
         )}
         {checked && (
           <div style={{ animation: "slideUp 0.4s ease-out both" }}>
             {showConfetti ? (
-              <p style={{ fontSize: 16, color: P.green, fontWeight: 700, margin: "0 0 8px" }}>🎉 ¡Mochila perfecta! El {sc.animalName} está listo</p>
+              <p style={{ fontSize: 16, color: P.green, fontWeight: 700, margin: "0 0 8px" }}>¡Mochila perfecta! El {sc.animalName} está listo</p>
             ) : (
               <div>
-                <p style={{ fontSize: 15, color: P.pink, fontWeight: 700, margin: "0 0 4px" }}>¡Casi! Revisa los objetos marcados 💪</p>
-                <p style={{ fontSize: 13, color: P.textLight, margin: "0 0 8px" }}>✓ = correcto · ✗ = no lo necesita · ! = te faltó este</p>
+                <p style={{ fontSize: 15, color: P.pink, fontWeight: 700, margin: "0 0 4px" }}>¡Casi! Revisa los objetos marcados</p>
+                <p style={{ fontSize: 13, color: P.textLight, margin: "0 0 8px" }}>OK = correcto · X = no lo necesita · ! = te faltó este</p>
               </div>
             )}
-            <Btn onClick={next} color="#C9A700" icon="→">
+            <Btn onClick={next} color="#C9A700">
               {cur < SCENARIOS.length - 1 ? "Siguiente situación" : "Ver resultados"}
             </Btn>
           </div>

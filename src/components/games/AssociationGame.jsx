@@ -27,11 +27,10 @@ export default function AssociationGame({ onBack }) {
   if (phase === "learn") return (
     <GameWrapper module={4} phase="learn" onBack={onBack}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 56, marginBottom: 8, animation: "bounceIn 0.6s both" }}>📖</div>
         <h3 style={{ fontSize: 24, color: P.text, margin: "0 0 12px" }}>Asociación y lenguaje</h3>
         <p style={{ fontSize: 16, color: P.text, lineHeight: 1.7 }}>Vamos a relacionar animalitos con su mundo: dónde viven y qué comen.</p>
       </div>
-      <Btn onClick={() => setPhase("instructions")} color={P.purple} icon="→">Siguiente</Btn>
+      <Btn onClick={() => setPhase("instructions")} color={P.purple}>Siguiente</Btn>
     </GameWrapper>
   );
 
@@ -44,18 +43,17 @@ export default function AssociationGame({ onBack }) {
           <p style={{ fontSize: 16, color: P.text, margin: 0 }}>{t}</p>
         </div>
       ))}
-      <Btn onClick={() => setPhase("example")} color={P.purple} icon="👀">Ver ejemplo</Btn>
+      <Btn onClick={() => setPhase("example")} color={P.purple}>Ver ejemplo</Btn>
     </GameWrapper>
   );
 
   if (phase === "example") return (
     <GameWrapper module={4} phase="example" onBack={onBack}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 64, marginBottom: 8, animation: "bounceIn 0.6s both" }}>🐦</div>
         <p style={{ fontSize: 20, fontWeight: 700 }}>¿Dónde vive el Pájaro?</p>
-        <p style={{ fontSize: 17, color: P.green, fontWeight: 700, marginTop: 12 }}>🌳 ¡En un nido, en los árboles! ✨</p>
+        <p style={{ fontSize: 17, color: P.green, fontWeight: 700, marginTop: 12 }}>¡En un nido, en los árboles!</p>
       </div>
-      <Btn onClick={reset} color={P.purple} icon="🎮">¡Jugar!</Btn>
+      <Btn onClick={reset} color={P.purple}>¡Jugar!</Btn>
     </GameWrapper>
   );
 
@@ -63,10 +61,9 @@ export default function AssociationGame({ onBack }) {
     <GameWrapper module={4} phase="feedback" onBack={onBack}>
       <Confetti active={showConfetti} />
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 72, marginBottom: 12, animation: "bounceIn 0.6s both" }}>{score >= 4 ? "🌟" : "👏"}</div>
         <h3 style={{ fontSize: 28, color: P.purple, margin: "0 0 8px" }}>{score >= 4 ? "¡Experto!" : "¡Buen trabajo!"}</h3>
         <p style={{ fontSize: 17, color: P.text }}>Acertaste <strong>{score} de {ASSOCIATIONS.length}</strong></p>
-        <Btn onClick={reset} color={P.purple} icon="🔄">Jugar de nuevo</Btn>
+        <Btn onClick={reset} color={P.purple}>Jugar de nuevo</Btn>
       </div>
     </GameWrapper>
   );
@@ -78,7 +75,7 @@ export default function AssociationGame({ onBack }) {
         <span style={{ fontSize: 14, fontWeight: 700, background: "#f0f0f0", padding: "4px 14px", borderRadius: 10 }}>Aciertos: {score}</span>
       </div>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: 80, marginBottom: 8, animation: "float 3s ease-in-out infinite" }}>{q.animal}</div>
+        <div style={{ fontSize: 28, fontWeight: 800, color: P.text, marginBottom: 8, animation: "float 3s ease-in-out infinite" }}>{q.name}</div>
         <p style={{ fontSize: 22, fontWeight: 800, color: P.text, margin: "0 0 20px" }}>{q.q.replace("?", "")} el {q.name}?</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, maxWidth: 320, margin: "0 auto" }}>
           {q.options.map((opt, i) => {
@@ -100,9 +97,9 @@ export default function AssociationGame({ onBack }) {
         {ans && (
           <div style={{ marginTop: 16, animation: "slideUp 0.3s ease-out both" }}>
             <p style={{ fontSize: 16, color: sel === q.answer ? P.green : P.pink, fontWeight: 700 }}>
-              {sel === q.answer ? "¡Correcto! 🎉" : `La respuesta era: ${q.answer} 💪`}
+              {sel === q.answer ? "¡Correcto!" : `La respuesta era: ${q.answer}`}
             </p>
-            <Btn onClick={next} color={P.purple} icon="→">Siguiente</Btn>
+            <Btn onClick={next} color={P.purple}>Siguiente</Btn>
           </div>
         )}
       </div>
